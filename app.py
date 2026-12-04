@@ -247,24 +247,12 @@ def signup(public_code):
                 "success",
             )
             db.close()
-            # Send the player straight to the private management page. This is
-            # especially important on mobile, where returning to the public
-            # page makes the edit/cancel controls depend on a session cookie
-            # surviving the redirect.
-            return redirect(url_for("manage_signup", token=cancel_token))
+            return redirect(url_for("event_page", public_code=public_code) + "#signup")
         db.close()
     return redirect(url_for("event_page", public_code=public_code) + "#signup")
 
 
-@app.get("/manage/<token>")
-def manage_signup(token):
-    signup = get_signup_by_token(token)
-    if signup is None:
-        abort(404)
-    return render_template("manage_signup.html", signup=signup, token=token, cancelled=False)
-
-
-@app.post("/manage/<token>/edit")
+@app.post("/signup/<token>/edit")
 def edit_signup(token):
     signup = get_signup_by_token(token)
     if signup is None:
@@ -273,7 +261,7 @@ def edit_signup(token):
     name = request.form.get("name", "").strip()
     if not name:
         flash("Please enter your name.", "error")
-        return redirect(url_for("manage_signup", token=token))
+        return redirect(url_for("event_page", public_code=signup["public_code"]) + "#signup")
 
     db = get_db()
     duplicate = db.execute(
@@ -292,7 +280,7 @@ def edit_signup(token):
     return redirect(url_for("event_page", public_code=signup["public_code"]) + "#signup")
 
 
-@app.post("/manage/<token>/cancel")
+@app.post("/signup/<token>/cancel")
 def cancel_signup(token):
     signup = get_signup_by_token(token)
     if signup is None:

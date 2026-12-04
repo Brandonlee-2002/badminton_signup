@@ -29,11 +29,6 @@
     <main class="event-main-column">
       <section id="signup" class="panel">
         <div class="section-heading"><div><span class="section-label">JOIN THE SESSION</span><h2>Save your spot</h2></div><span class="step-number">01</span></div>
-        <p class="section-intro">Add your name to the lineup. If the session is full, you’ll be added to the waitlist in signup order.</p>
-        <form method="post" action="{{ url_for('signup', public_code=event.public_code) }}" class="signup-form single-signup">
-          <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Alex Chen" required></label>
-          <button type="submit">Sign me up</button>
-        </form>
         {% if my_signup %}
           <div class="my-signup">
             <p><strong>You’re signed up as {{ my_signup.name }}.</strong> {% if my_signup.waitlisted %}You’re currently on the waitlist.{% else %}Your spot is confirmed.{% endif %}</p>
@@ -45,6 +40,12 @@
               <button class="danger" type="submit">Unsign me</button>
             </form>
           </div>
+        {% else %}
+          <p class="section-intro">Add your name to the lineup. If the session is full, you’ll be added to the waitlist in signup order.</p>
+          <form method="post" action="{{ url_for('signup', public_code=event.public_code) }}" class="signup-form single-signup">
+            <label>Your name<input name="name" autocomplete="name" placeholder="e.g. Alex Chen" required></label>
+            <button type="submit">Sign me up</button>
+          </form>
         {% endif %}
       </section>
 
