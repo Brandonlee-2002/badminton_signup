@@ -26,6 +26,22 @@ python app.py
 
 Open `http://127.0.0.1:5000`, then select **Organizer**. The SQLite database is created automatically.
 
+## Public signup page
+
+Each event has a shareable public page at:
+
+```text
+https://YOUR_PYTHONANYWHERE_DOMAIN/j/<public_code>
+```
+
+Create or open an event from **Organizer**, then use **Open public page** to copy
+the event link and share it with players. The public page contains the session
+details, roster, waitlist, signup form, map links, and calendar download.
+
+After a player signs up, they are sent to a private management link where they
+can edit their name or cancel their signup. Do not share that management link;
+the public `/j/<public_code>` page is the link intended for the badminton group.
+
 ## Hosting note: GitHub Pages vs. PythonAnywhere
 
 GitHub Pages only serves static HTML, CSS, and JavaScript. This application uses Flask routes and SQLite writes for shared events, signups, admin authentication, and waitlists, so the complete app cannot run on GitHub Pages alone. A static-only conversion would not share signups between players.
