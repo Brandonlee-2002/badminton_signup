@@ -247,7 +247,11 @@ def signup(public_code):
                 "success",
             )
             db.close()
-            return redirect(url_for("event_page", public_code=public_code) + "#signup")
+            # Send the player straight to the private management page. This is
+            # especially important on mobile, where returning to the public
+            # page makes the edit/cancel controls depend on a session cookie
+            # surviving the redirect.
+            return redirect(url_for("manage_signup", token=cancel_token))
         db.close()
     return redirect(url_for("event_page", public_code=public_code) + "#signup")
 
