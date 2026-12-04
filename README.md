@@ -31,7 +31,7 @@ Open `http://127.0.0.1:5000`, then select **Organizer**. The SQLite database is 
 Each event has a shareable public page at:
 
 ```text
-https://YOUR_PYTHONANYWHERE_DOMAIN/j/<public_code>
+https://YOUR_DOMAIN/j/<public_code>
 ```
 
 Create or open an event from **Organizer**, then use **Open public page** to copy
@@ -42,48 +42,11 @@ After a player signs up, they are sent to a private management link where they
 can edit their name or cancel their signup. Do not share that management link;
 the public `/j/<public_code>` page is the link intended for the badminton group.
 
-## Hosting note: GitHub Pages vs. PythonAnywhere
+## Hosting note
 
-GitHub Pages only serves static HTML, CSS, and JavaScript. This application uses Flask routes and SQLite writes for shared events, signups, admin authentication, and waitlists, so the complete app cannot run on GitHub Pages alone. A static-only conversion would not share signups between players.
+This application requires a server capable of running Flask and storing SQLite data. Configure `ADMIN_PASSWORD` and `SECRET_KEY` in the hosting environment, start the app with the appropriate WSGI or application-server configuration, then visit `/admin` to create the first session.
 
-Keep the Flask app on PythonAnywhere (or another Python host) and use GitHub Pages only for a separate static landing page, or migrate the backend to a serverless database/API such as Supabase before switching hosts. The PythonAnywhere deployment below remains the supported deployment for this repository.
-
-## Deploy on PythonAnywhere
-
-1. Upload this folder to `/home/YOUR_USERNAME/badminton_signup`.
-2. Open a PythonAnywhere Bash console:
-
-   ```bash
-   cd ~/badminton_signup
-   python3.12 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-3. Open the **Web** tab and create a new Flask web app using Python 3.12.
-4. Set the source code directory to:
-
-   ```text
-   /home/YOUR_USERNAME/badminton_signup
-   ```
-
-5. Open the WSGI configuration file and change the username in `wsgi.py`, then use the contents of this project’s `wsgi.py` as the WSGI file.
-6. In the WSGI file, replace both placeholder values:
-
-   ```python
-   os.environ.setdefault("ADMIN_PASSWORD", "your-strong-admin-password")
-   os.environ.setdefault("SECRET_KEY", "your-long-random-secret")
-   ```
-
-7. In the **Web** tab, set the virtualenv to:
-
-   ```text
-   /home/YOUR_USERNAME/badminton_signup/venv
-   ```
-
-8. Reload the web app.
-
-Visit `/admin` on your new PythonAnywhere URL, sign in, and create the first session. Set the maximum number of players, then share the generated public session URL with the badminton group. Once the capacity is reached, new players are automatically placed on the waitlist. When an organizer removes a confirmed player from the admin dashboard, the first waitlisted player is promoted automatically.
+Share the generated public session URL with the badminton group. Once the capacity is reached, new players are automatically placed on the waitlist. When an organizer removes a confirmed player from the admin dashboard, the first waitlisted player is promoted automatically.
 
 After a player signs up, the page opens a private signup-management link. Players can edit their name or cancel their signup from that page. They should keep the link private; cancelling removes their signup and promotes the first waitlisted player when applicable.
 
@@ -104,7 +67,7 @@ AI assistance was used to:
 - Improve responsive layouts for desktop, tablet, and mobile screens
 - Add Apple Maps and Google Maps links
 - Make URLs in event notes clickable while safely escaping other text
-- Diagnose PythonAnywhere deployment errors and template/backend mismatches
+- Diagnose deployment errors and template/backend mismatches
 - Add validation, database migration support, and syntax checks
 
 The application code, deployment configuration, and user-facing behavior were reviewed and adjusted by the project owner. AI-generated changes should still be tested before production use, especially authentication, database migrations, and deployment settings.
