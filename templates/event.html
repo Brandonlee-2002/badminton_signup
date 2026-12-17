@@ -32,6 +32,7 @@
         {% if my_signup %}
           <div class="my-signup">
             <p><strong>You’re signed up as {{ my_signup.name }}.</strong> {% if my_signup.waitlisted %}You’re currently on the waitlist.{% else %}Your spot is confirmed.{% endif %}</p>
+            <p class="muted signup-persistence-note">Your edit and unsign controls will be available when you return to this page on this device.</p>
             <form method="post" action="{{ url_for('edit_signup', token=my_signup_token) }}" class="my-signup-edit">
               <label>Edit your name<input name="name" value="{{ my_signup.name }}" autocomplete="name" required></label>
               <button type="submit">Save changes</button>

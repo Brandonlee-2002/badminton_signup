@@ -3,7 +3,7 @@ import re
 import secrets
 import sqlite3
 import hashlib
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import wraps
 from urllib.parse import quote
 
@@ -16,7 +16,10 @@ ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "change-me")
 SECRET_KEY = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 
 app = Flask(__name__)
-app.config.update(SECRET_KEY=SECRET_KEY)
+app.config.update(
+    SECRET_KEY=SECRET_KEY,
+    PERMANENT_SESSION_LIFETIME=timedelta(days=365),
+)
 
 
 def get_db():
@@ -241,6 +244,10 @@ def signup(public_code):
             signup_tokens = dict(session.get("signup_tokens", {}))
             signup_tokens[public_code] = cancel_token
             session["signup_tokens"] = signup_tokens
+            # Keep the private unsign token after the original tab or browser
+            # window is closed. It remains available when this device returns
+            # to the event page for up to one year.
+            session.permanent = True
             flash(
                 "The session is full, so you were added to the waitlist."
                 if is_waitlisted else "You were added to the lineup.",
