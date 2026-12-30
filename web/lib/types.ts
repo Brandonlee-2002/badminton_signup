@@ -1,6 +1,5 @@
 /** The details an organizer fills in for a session. */
 export type EventDetails = {
-  groupName: string;
   title: string;
   /** YYYY-MM-DD */
   eventDate: string;

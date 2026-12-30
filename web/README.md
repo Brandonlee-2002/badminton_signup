@@ -66,6 +66,8 @@ Follow one signup through the code:
   promoted until there is an open spot again.
 - There is no default organizer password. Sign-in fails until one is set.
 - The dashboard links to the edit page.
+- Sessions have a name but no group name. The database keeps the old `group_name`
+  column so that existing databases still work.
 
 ## Deploy to Vercel
 

@@ -8,7 +8,6 @@ function toEvent(row: Row): BadmintonEvent {
   return {
     id: Number(row.id),
     publicCode: String(row.public_code),
-    groupName: String(row.group_name),
     title: String(row.title),
     eventDate: String(row.event_date),
     startTime: String(row.start_time),
@@ -49,13 +48,14 @@ export async function getEventById(db: Client, id: number): Promise<BadmintonEve
 
 /** Saves a new session and returns the code for its share link. */
 export async function createEvent(db: Client, details: EventDetails): Promise<string> {
+  // group_name is no longer used, but databases from the Flask app require a value.
   const publicCode = randomBytes(12).toString("base64url");
   await db.execute({
     sql: `INSERT INTO events
             (public_code, group_name, title, event_date, start_time, end_time,
              venue_name, venue_address, max_players, court_numbers, notes)
           VALUES
-            (:publicCode, :groupName, :title, :eventDate, :startTime, :endTime,
+            (:publicCode, '', :title, :eventDate, :startTime, :endTime,
              :venueName, :venueAddress, :maxPlayers, :courtNumbers, :notes)`,
     args: { publicCode, ...details },
   });
@@ -71,7 +71,7 @@ export async function updateEvent(
     [
       {
         sql: `UPDATE events SET
-                group_name = :groupName, title = :title, event_date = :eventDate,
+                title = :title, event_date = :eventDate,
                 start_time = :startTime, end_time = :endTime,
                 venue_name = :venueName, venue_address = :venueAddress,
                 max_players = :maxPlayers, court_numbers = :courtNumbers, notes = :notes

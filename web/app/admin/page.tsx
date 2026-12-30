@@ -31,7 +31,6 @@ export default async function DashboardPage() {
             {events.map((event) => (
               <article key={event.id} className="admin-event">
                 <div>
-                  <span className="eyebrow">{event.groupName}</span>
                   <h3>{event.title}</h3>
                   <p>
                     {formatDate(event.eventDate)} ·{" "}

@@ -39,7 +39,6 @@ export default async function EventPage({ params }: PageProps<"/j/[code]">) {
   return (
     <div className="event-page">
       <section className="event-hero">
-        <div className="event-kicker"><span className="event-kicker-mark" />{event.groupName}</div>
         <h1>{event.title}</h1>
         <div className="event-meta">
           <div className="meta-item">

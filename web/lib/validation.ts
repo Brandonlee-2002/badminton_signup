@@ -32,7 +32,6 @@ function isTime(value: string): boolean {
 
 export function validateEvent(form: FormData): Validated<EventDetails> {
   const details: EventDetails = {
-    groupName: readText(form, "groupName"),
     title: readText(form, "title"),
     eventDate: readText(form, "eventDate"),
     startTime: readText(form, "startTime"),
@@ -45,7 +44,6 @@ export function validateEvent(form: FormData): Validated<EventDetails> {
   };
 
   const required = [
-    details.groupName,
     details.title,
     details.eventDate,
     details.startTime,

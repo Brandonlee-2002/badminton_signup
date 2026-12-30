@@ -13,13 +13,12 @@ export default async function HomePage() {
       <section className="hero">
         <p className="eyebrow">SESSION MANAGER</p>
         <h1>Badminton sessions</h1>
-        <p>Create a shareable signup page for each group, session, or tournament.</p>
+        <p>Create a shareable signup page for each session or tournament.</p>
       </section>
       {events.length > 0 ? (
         <div className="event-grid">
           {events.map((event) => (
             <Link key={event.id} className="event-card" href={`/j/${event.publicCode}`}>
-              <span className="eyebrow">{event.groupName}</span>
               <h2>{event.title}</h2>
               <p>{formatDate(event.eventDate)} · {event.startTime}–{event.endTime}</p>
               <p>{event.venueName}</p>

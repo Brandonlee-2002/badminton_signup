@@ -25,11 +25,7 @@ export function EventForm({ action, submitLabel, event }: Props) {
       <FormMessage state={state} />
       <form action={formAction} className="admin-form">
         <label>
-          Group name
-          <input name="groupName" placeholder="Tuesday Mixed Doubles" defaultValue={valueOf("groupName")} required />
-        </label>
-        <label>
-          Session title
+          Session name
           <input name="title" placeholder="Tuesday night badminton" defaultValue={valueOf("title")} required />
         </label>
         <div className="two-col">

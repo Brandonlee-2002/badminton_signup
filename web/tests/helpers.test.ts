@@ -10,7 +10,6 @@ function formOf(values: Record<string, string>): FormData {
 }
 
 const validEvent = {
-  groupName: "Group",
   title: "Doubles",
   eventDate: "2027-01-05",
   startTime: "19:00",
@@ -77,7 +76,6 @@ describe("formatting", () => {
       {
         id: 1,
         publicCode: "abc",
-        groupName: "Group",
         title: "Doubles, mixed",
         eventDate: "2027-01-05",
         startTime: "19:00",

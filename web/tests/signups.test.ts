@@ -9,7 +9,6 @@ import { addPlayer, findSignup, listPlayers, removePlayer, renamePlayer } from "
 import type { BadmintonEvent, EventDetails } from "@/lib/types";
 
 const details: EventDetails = {
-  groupName: "Tuesday group",
   title: "Doubles night",
   eventDate: "2027-01-05",
   startTime: "19:00",
